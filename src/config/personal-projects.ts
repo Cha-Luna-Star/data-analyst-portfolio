@@ -19,7 +19,7 @@ export const personalProjects: PersonalProject[] = [
     overview: 'A browser-based tool that profiles CSV data, applies configurable cleaning rules, and exports a transformed copy with an audit trail.',
     tools: ['React', 'TypeScript', 'Vite'],
     repository: 'https://github.com/Cha-Luna-Star/csv-data-cleaning-studio',
-    repositoryLabel: 'View source on GitHub (private)',
+    repositoryLabel: 'View source on GitHub',
     dataLabel: 'Synthetic café sales demonstration',
     metrics: [
       {label: 'Input rows', value: '12'},
