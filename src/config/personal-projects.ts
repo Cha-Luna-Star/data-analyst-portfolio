@@ -7,6 +7,7 @@ export type PersonalProject = {
   repository?: string
   repositoryLabel?: string
   dataLabel?: string
+  downloads?: {label: string; href: string}[]
   metrics?: {label: string; value: string}[]
   sections?: {title: string; description: string}[]
 }
@@ -20,6 +21,11 @@ export const personalProjects: PersonalProject[] = [
     tools: ['React', 'TypeScript', 'Vite'],
     repository: 'https://github.com/Cha-Luna-Star/csv-data-cleaning-studio',
     repositoryLabel: 'View source on GitHub',
+    downloads: [
+      {label: 'Original demo (CSV)', href: '/projects/csv-data-cleaning-studio/cafe-sales-demo.csv'},
+      {label: 'Cleaned demo (CSV)', href: '/projects/csv-data-cleaning-studio/cafe-sales-cleaned.csv'},
+      {label: 'Analysis report (TXT)', href: '/projects/csv-data-cleaning-studio/cafe-sales-analysis.txt'},
+    ],
     dataLabel: 'Synthetic café sales demonstration',
     metrics: [
       {label: 'Input rows', value: '12'},

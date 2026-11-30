@@ -1,0 +1,13 @@
+ Sale Date , Product ,Category, Units Sold , Unit Price ,Payment
+2026-09-02, Iced Latte ,Coffee,02,115,Cash
+2026-09-02,Cold Brew,Coffee,1,120,Card
+2026-09-03,Matcha Latte,Tea,3,135,Card
+2026-09-03,Croissant,Pastry,2,85,
+2026-09-04,Iced Latte,Coffee,2,115,Cash
+2026-09-04,Iced Latte,Coffee,2,115,Cash
+2026-09-05,Cold Brew,Coffee,4,120,Card
+,,,,,
+2026-09-06,Matcha Latte,Tea,,135,Cash
+2026-09-06,Croissant,Pastry,05,85,Card
+2026-09-07,"Cookie, chocolate",Pastry,2,55,Cash
+2026-09-07,Iced Latte,Coffee,3,115,Card

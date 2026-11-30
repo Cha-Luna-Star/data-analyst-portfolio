@@ -1,0 +1,35 @@
+CSV Data Cleaning Studio — Analysis report
+Source: cafe-sales-demo.csv
+Dataset: Synthetic café sales demonstration
+
+Working copy
+Rows: 10
+Columns: 7
+Empty cells: 3
+Exact duplicate rows: 0
+
+Column quality
+- sale_date: 0 empty
+- product: 0 empty
+- category: 0 empty
+- units_sold: 1 empty
+- unit_price: 0 empty
+- payment: 1 empty
+- revenue: 1 empty
+
+Audit log
+- Trim cell whitespace (1 affected)
+- Standardize column headers (6 affected)
+- Remove blank rows (1 affected)
+- Remove exact duplicate rows (1 affected)
+- Calculate revenue (9 affected)
+
+Group summary
+Group by: product
+Calculation: Sum of revenue
+Rows excluded from this calculation (blank or nonnumeric): 1
+- "Iced Latte": 805
+- "Cold Brew": 600
+- "Croissant": 595
+- "Matcha Latte": 405
+- "Cookie, chocolate": 110
