@@ -5,10 +5,12 @@ import { LazyMotion, domAnimation, m, useReducedMotion } from 'framer-motion'
 import { ArrowUp, BarChart3, BadgeCheck, Braces, Database, Download, FileText, GitBranch, GraduationCap, Table2, UserRound, Code2, ChartLine } from 'lucide-react'
 import Navigation from './components/Navigation'
 import ProjectGallery from './components/ProjectGallery'
+import { PersonalProjectGallery, PersonalProjectPage } from './components/PersonalProjects'
 import Contact, { SocialLinks } from './components/Contact'
 import { profile, timeline } from './config/profile'
 import { skills } from './config/skills'
-import { certifications } from './config/certifications'
+import { certifications, formatCertificationDate } from './config/certifications'
+import { personalProjects } from './config/personal-projects'
 import { projects } from './config/projects'
 import { downloadResume, resumeSections } from './lib/downloads'
 import './style.css'
@@ -67,21 +69,22 @@ function Home() {
     <Section id="skills" label="Skills" title="Technical toolkit" tinted>
       <div className="skill-grid">{skills.map((group,index) => {const Icon = skillIcons[index % skillIcons.length];return <article className="panel skill-card" key={group.name}><span className="category-icon"><Icon size={20}/></span><h3>{group.name}</h3><ul>{group.items.map(item => {const Tool = toolIcons[item] ?? Code2;return <li key={item}><Tool size={15}/>{item}</li>})}</ul></article>})}</div>
     </Section>
-    <Section id="projects" label="Projects" title="Analytics case studies">
-      <p className="section-intro">Explore sample projects that illustrate how data can inform business decisions.</p>
+    <Section id="projects" label="Projects" title="Projects">
+      <h3 className="project-group-title">Academic and personal projects</h3>
+      <PersonalProjectGallery/>
+      <h3 className="project-group-title sample-group-title">Sample analytics case studies</h3>
+      <p className="project-group-intro">Explore sample projects that illustrate how data can inform business decisions.</p>
       <ProjectGallery/>
     </Section>
     <Section id="certifications" label="Certifications" title="Certifications" tinted>
-      {certifications.length ? <div className="project-grid">{certifications.map(certificate => <article className="panel certificate" key={certificate.credentialUrl}>
+      {certifications.length ? <div className="project-grid">{certifications.map(certificate => <article className="panel certificate" key={certificate.name}>
         {certificate.previewUrl ? <img src={certificate.previewUrl} alt={'Certificate preview for ' + certificate.name} loading="lazy"/> : <span className="category-icon"><BadgeCheck size={22}/></span>}
-        <h3>{certificate.name}</h3><p>{certificate.issuer} · <time dateTime={certificate.date}>{certificate.date}</time></p><a className="text-link" href={certificate.credentialUrl}>View credential</a>
+        <h3>{certificate.name}</h3><p>{certificate.issuer && <>{certificate.issuer} · </>}<time dateTime={certificate.date}>{formatCertificationDate(certificate.date)}</time></p>
+        {certificate.credentialUrl ? <a className="text-link" href={certificate.credentialUrl}>View certificate</a> : <p className="credential-status">Certificate link pending</p>}
       </article>)}</div> : <div className="panel empty-state"><span className="category-icon"><BadgeCheck size={22}/></span><div><h3>Verified credentials</h3><p>Certification details are pending.</p></div></div>}
     </Section>
     <Section id="experience" label="Background" title="Education and experience">
-      <ol className="timeline">{(timeline.length ? timeline : [
-        {title:'Education',organization:'School and program details pending',period:'',description:''},
-        {title:'Experience and academic projects',organization:'Internship, relevant experience, and academic project details pending',period:'',description:''},
-      ]).map(item => <li key={item.title + item.organization}><span className="category-icon"><GraduationCap size={19}/></span><div><h3>{item.title}</h3><p>{item.organization}{item.period && ' · ' + item.period}</p>{item.description && <p>{item.description}</p>}</div></li>)}</ol>
+      <ol className="timeline">{timeline.map(item => <li key={item.title + item.organization}><span className="category-icon"><GraduationCap size={19}/></span><div><h3>{item.title}</h3><p>{item.organization}{item.period && ' · ' + item.period}</p>{item.description && <p>{item.description}</p>}</div></li>)}</ol>
     </Section>
     <Section id="resume" label="Resume" title="Online resume" tinted>
       <div className="panel resume-card"><div className="section-line"><div className="resume-profile"><span className="category-icon"><FileText size={22}/></span><div><h3>{profile.name}</h3><p>{profile.title}</p></div></div><ResumeButton/></div>
@@ -93,13 +96,14 @@ function Home() {
 
 const path = window.location.pathname.replace(/\/+$/, '')
 const project = projects.find(item => path === '/projects/' + item.slug)
+const personalProject = personalProjects.find(item => path === '/projects/' + item.slug)
 const home = path === ''
-if (project) document.title = project.title + ' | Data Analyst Portfolio'
+if (project || personalProject) document.title = (project ?? personalProject)?.title + ' | Data Analyst Portfolio'
 if (home) document.title = profile.name + ' | ' + profile.title
 
 createRoot(document.getElementById('root')!).render(<StrictMode>
   <a className="skip-link" href="#main-content">Skip to content</a>
   <Navigation home={home}/>
-  {home ? <Home/> : project ? <Suspense fallback={<main id="main-content" className="wrap section" role="status">Loading case study…</main>}><CaseStudy project={project}/></Suspense> : <main id="main-content" tabIndex={-1} className="wrap section"><h1>Page not found</h1><a className="text-link" href="/#projects">Browse projects</a></main>}
+  {home ? <Home/> : personalProject ? <PersonalProjectPage project={personalProject}/> : project ? <Suspense fallback={<main id="main-content" className="wrap section" role="status">Loading case study…</main>}><CaseStudy project={project}/></Suspense> : <main id="main-content" tabIndex={-1} className="wrap section"><h1>Page not found</h1><a className="text-link" href="/#projects">Browse projects</a></main>}
   <footer><div className="wrap footer-inner"><span>© {new Date().getFullYear()} {profile.name}</span><SocialLinks/><a className="back-top" href={home ? '#home' : '#main-content'}><ArrowUp size={17}/> Back to top</a></div></footer>
 </StrictMode>)

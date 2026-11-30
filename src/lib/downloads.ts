@@ -1,6 +1,7 @@
 import { profile, timeline } from '../config/profile'
 import { skills } from '../config/skills'
-import { certifications } from '../config/certifications'
+import { certifications, formatCertificationDate } from '../config/certifications'
+import { personalProjects } from '../config/personal-projects'
 import type { Project } from '../config/projects'
 
 function download(filename: string, contents: BlobPart, mime: string) {
@@ -15,8 +16,9 @@ function download(filename: string, contents: BlobPart, mime: string) {
 export const resumeSections = [
   {title:'Profile', lines:[profile.introduction, profile.objective]},
   {title:'Skills', lines:skills.map(group => group.name + ': ' + group.items.join(', '))},
-  {title:'Education and experience', lines:timeline.map(item => [item.title,item.organization,item.period,item.description].filter(Boolean).join(' | '))},
-  {title:'Certifications', lines:certifications.map(item => [item.name,item.issuer,item.date].join(' | '))},
+  {title:'Education', lines:timeline.map(item => [item.title,item.organization,item.period,item.description].filter(Boolean).join(' | '))},
+  {title:'Academic and personal projects', lines:personalProjects.map(project => project.title)},
+  {title:'Certifications', lines:certifications.map(item => [item.name,item.issuer,formatCertificationDate(item.date)].filter(Boolean).join(' | '))},
 ].filter(section => section.lines.length)
 
 export function downloadResume() {

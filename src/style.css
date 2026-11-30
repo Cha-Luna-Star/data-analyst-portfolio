@@ -131,3 +131,9 @@ td,th{padding:6px;border-bottom:1px solid var(--border)}
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.menu-toggle{display:grid}.nav-links{display:none;position:absolute;top:68px;left:-18px;right:-18px;background:var(--canvas);border-bottom:1px solid var(--border);padding:8px 18px}.nav-links.open{display:grid;gap:0}.nav-links a{padding:9px 7px;min-height:44px}.nav-links a[aria-current]:after{left:7px;right:auto;width:26px}.hero{padding:44px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:24px}.section{padding:42px 0}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:475px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-grid,.case-grid,.contact-form{grid-template-columns:1fr}.hero-chart,.chart-detail{padding:15px}.skill-card{padding:14px}.chart-labels{font-size:12px}.footer-inner{align-items:start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.project-group-title{font-size:1.3rem;margin-bottom:14px}
+.sample-group-title{margin-top:32px}
+.project-group-intro{color:var(--muted);margin:-5px 0 16px}
+.certificate .credential-status{font-size:14px;margin-top:7px}
+nav a:focus-visible{z-index:1}
