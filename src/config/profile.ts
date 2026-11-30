@@ -7,7 +7,7 @@ export const profile = {
   interests: ['Data analytics', 'Business intelligence', 'Data visualization'],
   photo: '',
   email: '',
-  github: '',
+  github: 'https://github.com/Cha-Luna-Star',
   linkedin: '',
 }
 export const timeline: {title: string; organization: string; period: string; description: string}[] = []
