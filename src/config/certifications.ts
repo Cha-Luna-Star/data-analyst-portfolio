@@ -1,0 +1,1 @@
+export const certifications: {name: string; issuer: string; date: string; credentialUrl: string; previewUrl?: string}[] = []
