@@ -1,8 +1,8 @@
-import { ClipboardList, Coffee, Store } from 'lucide-react'
+import { ClipboardList, Coffee, Store, Table2 } from 'lucide-react'
 import { personalProjects } from '../config/personal-projects'
 import type { PersonalProject } from '../config/personal-projects'
 
-const icons = [Store, ClipboardList, Coffee]
+const icons = [Table2, Store, ClipboardList, Coffee]
 
 export function PersonalProjectGallery() {
   return <div className="project-grid">
@@ -25,12 +25,15 @@ export function PersonalProjectPage({project}: {project: PersonalProject}) {
       <a className="text-link" href="/#projects">All projects</a>
       <p className="eyebrow">{project.kind ?? 'Academic and personal projects'}</p>
       <h1>{project.title}</h1>
-    </div></div>
-    <div className="wrap detail-content">
       {project.overview && <p className="hero-intro">{project.overview}</p>}
       {project.tools?.length ? <ul className="tags" aria-label="Tools and technologies">{project.tools.map(tool => <li key={tool}>{tool}</li>)}</ul> : null}
-      {project.repository && <a className="text-link" href={project.repository}>View repository</a>}
-      {!project.overview && !project.tools?.length && !project.repository && <p className="muted">Project details are pending.</p>}
+    </div></div>
+    <div className="wrap detail-content">
+      {project.dataLabel && <p className="eyebrow">{project.dataLabel}</p>}
+      {project.metrics?.length ? <dl className="project-grid project-metrics">{project.metrics.map(metric => <div className="panel" key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl> : null}
+      {project.sections?.length ? <div className="case-grid">{project.sections.map(section => <section className="panel" key={section.title}><h2>{section.title}</h2><p>{section.description}</p></section>)}</div> : null}
+      {project.repository && <div className="actions"><a className="button secondary" href={project.repository}>{project.repositoryLabel ?? 'View repository'}</a></div>}
+      {!project.overview && !project.tools?.length && !project.repository && !project.sections?.length && <p className="muted">Project details are pending.</p>}
     </div>
   </main>
 }

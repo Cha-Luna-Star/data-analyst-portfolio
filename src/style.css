@@ -137,3 +137,7 @@ td,th{padding:6px;border-bottom:1px solid var(--border)}
 .project-group-intro{color:var(--muted);margin:-5px 0 16px}
 .certificate .credential-status{font-size:14px;margin-top:7px}
 nav a:focus-visible{z-index:1}
+.project-metrics{margin:12px 0 0}
+.project-metrics .panel{padding:16px 18px}
+.project-metrics dt{color:var(--muted);font-size:14px}
+.project-metrics dd{font-size:1.55rem;font-weight:740;font-variant-numeric:tabular-nums}
